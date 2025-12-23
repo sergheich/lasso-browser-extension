@@ -1,0 +1,46 @@
+{
+    "name": "Lasso Extension",
+    "version": "1.0.0",
+    "manifest_version": 3,
+    "author": "Sergiu Rotaru",
+    "description": "Prompt Monitoring browser extension for ChatGPT",
+    "permissions": [
+        "storage",
+        "scripting"
+    ],
+    "action": {
+        "default_popup": "index.html"
+    },
+    "host_permissions": [
+        "https://chatgpt.com/*"
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "https://chatgpt.com/*"
+            ],
+            "js": [
+                "content_script/loader.js"
+            ],
+            "run_at": "document_start"
+        }
+    ],
+    "background": {
+        "service_worker": "service_worker/serviceWorker.js",
+        "type": "module"
+    },
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "index.html",
+                "content_script/injectedScript.js",
+                "content_script/types.js",
+                "content_script/contentScript.js",
+                "assets/*"
+            ],
+            "matches": [
+                "https://chatgpt.com/*"
+            ]
+        }
+    ]
+}

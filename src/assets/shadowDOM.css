@@ -1,0 +1,10 @@
+ 
+/* --- 1. Structural Fix: Box-Sizing Reset --- */
+/* CRITICAL: Allows Bootstrap's sizing and layout (Tabs, Modal Dialog) to work */
+:host,
+:root,
+#react-wrapper,
+#react-wrapper * {
+	box-sizing: border-box !important;
+}
+ 
